@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тест по HTML — WebLerner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #667eea, #764ba2, #a78bfa, #667eea);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .test-wrapper {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 35px 40px 45px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 18px;
+        }
+
+        .subtitle strong {
+            color: Lime;
+        }
+
+        .progress-wrap {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            height: 10px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #a78bfa, #667eea, #764ba2);
+            background-size: 200% 100%;
+            border-radius: 40px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 20px;
+            border-left: 4px solid #a78bfa;
+        }
+
+        .question-box .q-number {
+            color: #a78bfa;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .question-box .q-text {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 14px 20px;
+            color: #f0f0f0;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(4px);
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #c4b5fd;
+        }
+
+        .option .option-text {
+            color: #f0f0f0;
+            font-size: 1rem;
+        }
+
+        .option.correct {
+            background: rgba(34, 197, 94, 0.25) !important;
+            border-color: #22c55e !important;
+        }
+
+        .option.correct .letter {
+            background: rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .option.correct .option-text {
+            color: #4ade80;
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.25) !important;
+            border-color: #ef4444 !important;
+        }
+
+        .option.wrong .letter {
+            background: rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        .option.wrong .option-text {
+            color: #f87171;
+        }
+
+        .option.disabled {
+            cursor: default;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            display: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 6px 0 18px;
+            border-left: 4px solid #a78bfa;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box.correct-explain {
+            background: rgba(34, 197, 94, 0.1);
+            border-left-color: #22c55e;
+        }
+
+        .explanation-box.wrong-explain {
+            background: rgba(239, 68, 68, 0.1);
+            border-left-color: #ef4444;
+        }
+
+        .explanation-box .exp-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .explanation-box .exp-title.green {
+            color: #4ade80;
+        }
+
+        .explanation-box .exp-title.red {
+            color: #f87171;
+        }
+
+        .explanation-box .exp-text {
+            color: #e0e0e0;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+
+        .explanation-box .correct-answer {
+            color: #4ade80;
+            font-weight: 600;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .explanation-box .tag {
+            color: #f8f8f8;
+            background: rgba(30, 30, 30, 0.4);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn {
+            padding: 13px 34px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1 1 auto;
+            min-width: 160px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.45);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(34, 197, 94, 0.45);
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 16px;
+            margin-top: 10px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box .big-icon {
+            font-size: 3.4rem;
+            margin-bottom: 10px;
+        }
+
+        .result-box .result-title {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .result-box .score {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .result-box .score.green {
+            color: #4ade80;
+        }
+
+        .result-box .score.red {
+            color: #f87171;
+        }
+
+        .result-box .detail {
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .result-box .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: 25px 30px;
+            display: inline-block;
+            margin: 16px 0;
+            border: 2px dashed rgba(167, 139, 250, 0.4);
+        }
+
+        .result-box .code-block .code-digits {
+            font-size: 2.8rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: #a78bfa;
+            letter-spacing: 6px;
+        }
+
+        .result-box .code-hint {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .result-box .recommendation {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            color: #fbbf24;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .wrong-list {
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 16px 0 20px;
+            padding-right: 6px;
+        }
+
+        .wrong-list .wrong-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-left: 3px solid #ef4444;
+        }
+
+        .wrong-list .wrong-item p {
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            margin: 2px 0;
+        }
+
+        .wrong-list .wrong-item .your-answer {
+            color: #f87171;
+        }
+
+        .wrong-list .wrong-item .right-answer {
+            color: #4ade80;
+        }
+
+        .wrong-list .wrong-item .tag {
+            color: #f8f8f8;
+            background: rgba(30, 30, 30, 0.4);
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .wrong-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .wrong-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .wrong-list::-webkit-scrollbar-thumb {
+            background: rgba(167, 139, 250, 0.4);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .test-wrapper {
+                padding: 20px 16px 30px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .question-box {
+                padding: 16px 18px;
+            }
+            .option {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+            .btn {
+                padding: 12px 20px;
+                min-width: 120px;
+                font-size: 0.95rem;
+                flex: 1 1 100%;
+            }
+            .result-box .score {
+                font-size: 2.2rem;
+            }
+            .result-box .code-block .code-digits {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+        }
+        .watermark-outside {
+  
+  position: relative;
+  display: block;
+  margin: 20px auto 0;
+  font-size: 10px;
+  color: rgba(100, 100, 100, 0.25);
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  backdrop-filter: blur(2px);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 8px;
+  border-radius: 2px;
+  max-width: 180px;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="test-wrapper" id="app">
+
+        <h1>Тест по HTML</h1>
+        <p class="subtitle">
+            Проверьте свои знания! Для перехода к CSS нужно набрать <strong>90%</strong>
+        </p>
+
+        <div class="progress-wrap">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label">
+            <span id="progressText">Вопрос 1 из 22</span>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div id="questionBlock">
+            <div class="question-box">
+                <span class="q-number" id="qNumber">Вопрос 1</span>
+                <div class="q-text" id="qText">Загрузка вопроса...</div>
+            </div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="explanation-box" id="explanationBox">
+                <div class="exp-title" id="expTitle"></div>
+                <div class="exp-text" id="expText"></div>
+                <div class="correct-answer" id="expCorrectAnswer"></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="nextBtn" disabled>➡️ Далее</button>
+            </div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="big-icon" id="resultIcon">🎉</div>
+            <div class="result-title" id="resultTitle">Поздравляем!</div>
+            <div class="score" id="resultScore">100%</div>
+            <div class="detail" id="resultDetail">Вы ответили правильно на 22 из 22 вопросов.</div>
+            <div class="code-block" id="codeBlock">
+                <div class="code-digits" id="codeDigits">💎</div>
+                <div class="code-hint">✨ Ваш уникальный код для перехода к следующему блоку</div>
+            </div>
+            <p style="color: #a0a0a0; margin-top: 10px; font-size: 0.95rem;" id="codeInstruction">
+                Скопируйте этот код и введите его на главной странице, чтобы перейти к CSS.
+            </p>
+            <div id="wrongListContainer"></div>
+            <div id="resultRecommendation"></div>
+            <div class="btn-group" style="justify-content: center; margin-top: 10px;" id="resultButtons"></div>
+        </div>
+<div class="watermark-outside">
+  © Вахрушев И.Г. 2026 г.
+</div>
+<script>
+// Опционально: скрипт для динамического обновления года
+document.querySelector('.watermark-outside').textContent =
+  `© Вахрушев И.Г. ${new Date().getFullYear()} г.`;
+</script>
+    </div>
+    
+
+    <script>
+        // ============================================================
+        //   ВОПРОСЫ (22) — теги записаны с угловыми скобками
+        // ============================================================
+
+        const questions = [{
+            question: "Какой тег используется для создания главного заголовка страницы?",
+            options: ["<h1>", "<head>", "<title>", "<header>"],
+            correct: 0,
+            correctExplanation: "<h1> — это главный заголовок страницы, самый важный и крупный.",
+            wrongExplanations: [
+                "<head> — служебный тег, содержит мета-информацию.",
+                "<title> — заголовок страницы во вкладке браузера.",
+                "<header> — шапка сайта с логотипом и навигацией."
+            ]
+        }, {
+            question: "Какой атрибут используется для добавления альтернативного текста к картинке?",
+            options: ["src", "alt", "title", "href"],
+            correct: 1,
+            correctExplanation: "alt — добавляет альтернативный текст для картинки.",
+            wrongExplanations: [
+                "src — путь к файлу картинки.",
+                "Вы выбрали alt, но это правильный ответ!",
+                "title — всплывающая подсказка при наведении."
+            ]
+        }, {
+            question: "Какой тег используется для создания маркированного списка?",
+            options: ["<ol>", "<ul>", "<li>", "<list>"],
+            correct: 1,
+            correctExplanation: "<ul> — маркированный (неупорядоченный) список.",
+            wrongExplanations: [
+                "<ol> — нумерованный список.",
+                "Вы выбрали <ul>, но это правильный ответ!",
+                "<li> — пункт списка, а не сам список."
+            ]
+        }, {
+            question: "Какой тег используется для создания параграфа?",
+            options: ["<p>", "<par>", "<text>", "<paragraph>"],
+            correct: 0,
+            correctExplanation: "<p> — тег для создания параграфа (абзаца).",
+            wrongExplanations: [
+                "<par> — такого тега нет.",
+                "<text> — такого тега нет.",
+                "<paragraph> — такого тега нет."
+            ]
+        }, {
+            question: "Какой атрибут используется в теге <a> для указания ссылки?",
+            options: ["src", "link", "href", "url"],
+            correct: 2,
+            correctExplanation: "href — указывает адрес ссылки.",
+            wrongExplanations: [
+                "src — для картинок и скриптов.",
+                "link — такого атрибута нет.",
+                "url — такого атрибута нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания таблицы?",
+            options: ["<table>", "<tab>", "<grid>", "<tbl>"],
+            correct: 0,
+            correctExplanation: "<table> — тег для создания таблиц.",
+            wrongExplanations: [
+                "<tab> — такого тега нет.",
+                "<grid> — такого тега нет.",
+                "<tbl> — такого тега нет."
+            ]
+        }, {
+            question: "Какой тег используется для выделения жирным текста?",
+            options: ["<b>", "<strong>", "Оба варианта", "Ни один"],
+            correct: 2,
+            correctExplanation: "И <b>, и <strong> делают текст жирным.",
+            wrongExplanations: [
+                "<b> тоже делает текст жирным.",
+                "<strong> тоже делает текст жирным.",
+                "Оба варианта подходят."
+            ]
+        }, {
+            question: "Какой тег используется для создания формы?",
+            options: ["<form>", "<input>", "<field>", "<shape>"],
+            correct: 0,
+            correctExplanation: "<form> — тег для создания формы.",
+            wrongExplanations: [
+                "<input> — поле ввода внутри формы.",
+                "<field> — такого тега нет.",
+                "<shape> — такого тега нет."
+            ]
+        }, {
+            question: "Какой атрибут делает поле формы обязательным?",
+            options: ["required", "mandatory", "must", "necessary"],
+            correct: 0,
+            correctExplanation: "required — делает поле обязательным.",
+            wrongExplanations: [
+                "mandatory — такого атрибута нет.",
+                "must — такого атрибута нет.",
+                "necessary — такого атрибута нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания подвала сайта?",
+            options: ["<footer>", "<bottom>", "<end>", "<base>"],
+            correct: 0,
+            correctExplanation: "<footer> — тег для подвала сайта.",
+            wrongExplanations: [
+                "<bottom> — такого тега нет.",
+                "<end> — такого тега нет.",
+                "<base> — базовый URL, а не подвал."
+            ]
+        }, {
+            question: "Какой тег используется для создания навигации?",
+            options: ["<nav>", "<menu>", "<navigation>", "<navigate>"],
+            correct: 0,
+            correctExplanation: "<nav> — тег для навигации по сайту.",
+            wrongExplanations: [
+                "<menu> — такого тега нет.",
+                "<navigation> — такого тега нет.",
+                "<navigate> — такого тега нет."
+            ]
+        }, {
+            question: "Какой атрибут используется для открытия ссылки в новой вкладке?",
+            options: ["target=\"_blank\"", "new=\"true\"", "open=\"new\"", "blank=\"true\""],
+            correct: 0,
+            correctExplanation: "target=\"_blank\" — открывает ссылку в новой вкладке.",
+            wrongExplanations: [
+                "new=\"true\" — такого атрибута нет.",
+                "open=\"new\" — такого атрибута нет.",
+                "blank=\"true\" — такого атрибута нет."
+            ]
+        }, {
+            question: "Какой тег используется для вставки картинки?",
+            options: ["<img>", "<image>", "<picture>", "<photo>"],
+            correct: 0,
+            correctExplanation: "<img> — тег для вставки изображений.",
+            wrongExplanations: [
+                "<image> — такого тега нет.",
+                "<picture> — для адаптивных изображений.",
+                "<photo> — такого тега нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания нумерованного списка?",
+            options: ["<ol>", "<ul>", "<li>", "<list>"],
+            correct: 0,
+            correctExplanation: "<ol> — нумерованный (упорядоченный) список.",
+            wrongExplanations: [
+                "<ul> — маркированный список.",
+                "<li> — пункт списка.",
+                "<list> — такого тега нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания комментария в HTML?",
+            options: ["<!-- -->", "/* */", "//", "#"],
+            correct: 0,
+            correctExplanation: "<!-- --> — тег для комментариев в HTML.",
+            wrongExplanations: [
+                "/* */ — комментарий в CSS.",
+                "// — комментарий в JavaScript.",
+                "# — комментарий в некоторых языках."
+            ]
+        }, {
+            question: "Какой тег используется для создания заголовка страницы в <head>?",
+            options: ["<title>", "<header>", "<h1>", "<name>"],
+            correct: 0,
+            correctExplanation: "<title> — заголовок страницы во вкладке.",
+            wrongExplanations: [
+                "<header> — шапка сайта в <body>.",
+                "<h1> — заголовок на самой странице.",
+                "<name> — такого тега нет."
+            ]
+        }, {
+            question: "Какой атрибут используется для указания кодировки страницы?",
+            options: ["charset", "encoding", "code", "lang"],
+            correct: 0,
+            correctExplanation: "charset — указывает кодировку страницы.",
+            wrongExplanations: [
+                "encoding — такого атрибута нет.",
+                "code — такого атрибута нет.",
+                "lang — для указания языка."
+            ]
+        }, {
+            question: "Какой тег используется для создания ссылки?",
+            options: ["<a>", "<link>", "<href>", "<url>"],
+            correct: 0,
+            correctExplanation: "<a> — тег для создания гиперссылок.",
+            wrongExplanations: [
+                "<link> — для подключения внешних файлов.",
+                "<href> — это атрибут, а не тег.",
+                "<url> — такого тега нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания якоря на странице?",
+            options: ["Тег с id", "<anchor>", "<a> с name", "Все варианты"],
+            correct: 0,
+            correctExplanation: "Якорь создаётся с помощью атрибута id.",
+            wrongExplanations: [
+                "<anchor> — такого тега нет.",
+                "<a> с name — устаревший способ.",
+                "Правильный ответ — тег с id."
+            ]
+        }, {
+            question: "Какой тег используется для выделения курсивом?",
+            options: ["<i>", "<em>", "Оба варианта", "Ни один"],
+            correct: 2,
+            correctExplanation: "И <i>, и <em> делают текст курсивным.",
+            wrongExplanations: [
+                "<i> тоже делает текст курсивным.",
+                "<em> тоже делает текст курсивным.",
+                "Оба варианта подходят."
+            ]
+        }, {
+            question: "Какой тег используется для создания раскрывающегося списка в форме?",
+            options: ["<select>", "<list>", "<dropdown>", "<option>"],
+            correct: 0,
+            correctExplanation: "<select> — выпадающий список.",
+            wrongExplanations: [
+                "<list> — такого тега нет.",
+                "<dropdown> — такого тега нет.",
+                "<option> — пункт выпадающего списка."
+            ]
+        }, {
+            question: "Какой атрибут используется для объединения ячеек таблицы по горизонтали?",
+            options: ["colspan", "rowspan", "merge", "combine"],
+            correct: 0,
+            correctExplanation: "colspan — объединяет ячейки по горизонтали.",
+            wrongExplanations: [
+                "rowspan — по вертикали.",
+                "merge — такого атрибута нет.",
+                "combine — такого атрибута нет."
+            ]
+        }, {
+            question: "Какой тег используется для создания основной части документа?",
+            options: ["<body>", "<main>", "<content>", "<section>"],
+            correct: 0,
+            correctExplanation: "<body> — основная часть документа.",
+            wrongExplanations: [
+                "<main> — семантический тег внутри <body>.",
+                "<content> — такого тега нет.",
+                "<section> — раздел страницы."
+            ]
+        }];
+
+        // ============================================================
+        //   ЛОГИКА ТЕСТА
+        // ============================================================
+
+        const totalQ = questions.length;
+        let current = 0;
+        let correctCount = 0;
+        let userAnswers = [];
+        let answered = false;
+
+        const qNumberEl = document.getElementById('qNumber');
+        const qTextEl = document.getElementById('qText');
+        const optionsEl = document.getElementById('optionsContainer');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const progressPercent = document.getElementById('progressPercent');
+        const explanationBox = document.getElementById('explanationBox');
+        const expTitle = document.getElementById('expTitle');
+        const expText = document.getElementById('expText');
+        const expCorrect = document.getElementById('expCorrectAnswer');
+        const resultBox = document.getElementById('resultBox');
+        const questionBlock = document.getElementById('questionBlock');
+
+        const letters = ['А', 'Б', 'В', 'Г'];
+
+        // ============================================================
+        //   ФУНКЦИЯ ДЛЯ БЕЗОПАСНОГО ОТОБРАЖЕНИЯ ТЕГОВ
+        // ============================================================
+
+        function escapeHtml(text) {
+            return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function displayTag(text) {
+            // Если текст уже содержит теги, отображаем как есть
+            // Иначе экранируем
+            if (text.includes('<') || text.includes('>')) {
+                return escapeHtml(text);
+            }
+            return text;
+        }
+
+        // ============================================================
+        //   ГЕНЕРАЦИЯ КОДА
+        // ============================================================
+
+        function generateCode(percent, correct, total) {
+            const seed = (percent * 7 + correct * 13 + total * 5 + 42) % 1000;
+            return String(seed).padStart(3, '0');
+        }
+
+        // ============================================================
+        //   РЕНДЕР ВОПРОСА
+        // ============================================================
+
+        function renderQuestion() {
+            if (current >= totalQ) {
+                finishTest();
+                return;
+            }
+
+            const q = questions[current];
+            qNumberEl.textContent = `Вопрос ${current + 1}`;
+            qTextEl.textContent = q.question;
+
+            optionsEl.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.setAttribute('data-index', idx);
+
+                const letterSpan = document.createElement('span');
+                letterSpan.className = 'letter';
+                letterSpan.textContent = letters[idx];
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'option-text';
+                // Отображаем теги как есть (с угловыми скобками)
+                textSpan.textContent = opt;
+
+                div.appendChild(letterSpan);
+                div.appendChild(textSpan);
+
+                div.addEventListener('click', () => selectOption(idx));
+                optionsEl.appendChild(div);
+            });
+
+            explanationBox.classList.remove('show', 'correct-explain', 'wrong-explain');
+            explanationBox.style.display = 'none';
+            nextBtn.disabled = true;
+            answered = false;
+            updateProgress();
+            questionBlock.style.display = 'block';
+            resultBox.classList.remove('show');
+        }
+
+        // ============================================================
+        //   ВЫБОР ОТВЕТА
+        // ============================================================
+
+        function selectOption(index) {
+            if (answered) return;
+
+            const q = questions[current];
+            const options = document.querySelectorAll('.option');
+            const isCorrect = index === q.correct;
+
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.style.pointerEvents = 'none';
+            });
+
+            options.forEach((opt, i) => {
+                if (i === index) {
+                    opt.classList.add(isCorrect ? 'correct' : 'wrong');
+                }
+                if (!isCorrect && i === q.correct) {
+                    opt.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) correctCount++;
+            userAnswers.push({
+                question: current,
+                selected: index,
+                correct: isCorrect
+            });
+
+            showExplanation(index, isCorrect);
+
+            nextBtn.disabled = false;
+            answered = true;
+
+            if (current === totalQ - 1) {
+                nextBtn.textContent = '📊 Узнать результат';
+            } else {
+                nextBtn.textContent = '➡️ Далее';
+            }
+
+            updateProgress();
+        }
+
+        // ============================================================
+        //   ОБЪЯСНЕНИЕ — теги отображаются с угловыми скобками
+        // ============================================================
+
+        function showExplanation(index, isCorrect) {
+            const q = questions[current];
+            explanationBox.style.display = 'block';
+            explanationBox.classList.add('show');
+
+            if (isCorrect) {
+                explanationBox.classList.add('correct-explain');
+                explanationBox.classList.remove('wrong-explain');
+                expTitle.className = 'exp-title green';
+                expTitle.textContent = '✅ Правильно!';
+                // Отображаем теги как есть
+                expText.textContent = q.correctExplanation;
+                expCorrect.textContent = '';
+            } else {
+                explanationBox.classList.add('wrong-explain');
+                explanationBox.classList.remove('correct-explain');
+                expTitle.className = 'exp-title red';
+                expTitle.textContent = '❌ Неправильно!';
+                const wrongExp = q.wrongExplanations[index] || q.wrongExplanations[0];
+                expText.textContent = wrongExp;
+
+                // Правильный ответ с тегами
+                const correctAnswer = q.options[q.correct];
+                expCorrect.innerHTML = `✅ Правильный ответ: <span class="tag">${correctAnswer}</span>`;
+            }
+        }
+
+        // ============================================================
+        //   ПРОГРЕСС
+        // ============================================================
+
+        function updateProgress() {
+            const answeredCount = userAnswers.length;
+            const percent = Math.round((answeredCount / totalQ) * 100);
+            progressFill.style.width = percent + '%';
+            progressText.textContent = `Вопрос ${answeredCount + 1} из ${totalQ}`;
+            progressPercent.textContent = percent + '%';
+        }
+
+        // ============================================================
+        //   СЛЕДУЮЩИЙ ВОПРОС
+        // ============================================================
+
+        nextBtn.addEventListener('click', function() {
+            if (nextBtn.disabled) return;
+
+            if (current === totalQ - 1) {
+                finishTest();
+            } else {
+                current++;
+                renderQuestion();
+                document.querySelector('.question-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        // ============================================================
+        //   ЗАВЕРШЕНИЕ ТЕСТА
+        // ============================================================
+
+        function finishTest() {
+            const percent = Math.round((correctCount / totalQ) * 100);
+            const passed = percent >= 90;
+            const code = generateCode(percent, correctCount, totalQ);
+
+            questionBlock.style.display = 'none';
+            resultBox.classList.add('show');
+
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const score = document.getElementById('resultScore');
+            const detail = document.getElementById('resultDetail');
+            const codeBlock = document.getElementById('codeBlock');
+            const codeDigits = document.getElementById('codeDigits');
+            const codeInstruction = document.getElementById('codeInstruction');
+            const wrongContainer = document.getElementById('wrongListContainer');
+            const recommendation = document.getElementById('resultRecommendation');
+            const resultButtons = document.getElementById('resultButtons');
+
+            wrongContainer.innerHTML = '';
+            recommendation.innerHTML = '';
+            resultButtons.innerHTML = '';
+
+            if (passed) {
+                icon.textContent = '🎉';
+                title.textContent = 'Поздравляем!';
+                title.style.color = '#4ade80';
+                score.className = 'score green';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов.`;
+
+                codeBlock.style.display = 'block';
+                codeDigits.textContent = code;
+                codeInstruction.textContent = '✍️ Скопируйте этот код и введите его на главной странице, чтобы перейти к CSS.';
+
+                resultButtons.innerHTML = `
+                    <button class="btn btn-success" onclick="copyCode('${code}')">📋 Скопировать код</button>
+                    <button class="btn btn-secondary" onclick="restartTest()">🔄 Пройти ещё раз</button>
+                `;
+
+            } else {
+                icon.textContent = '😅';
+                title.textContent = 'Нужно ещё немного подучить!';
+                title.style.color = '#f87171';
+                score.className = 'score red';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов. Нужно 90% для прохождения.`;
+
+                codeBlock.style.display = 'none';
+                codeInstruction.textContent = '';
+
+                let wrongListHTML = '';
+                let wrongCount = 0;
+                userAnswers.forEach((ans, idx) => {
+                    if (!ans.correct) {
+                        wrongCount++;
+                        const q = questions[ans.question];
+                        wrongListHTML += `
+                            <div class="wrong-item">
+                                <p><strong>${idx + 1}.</strong> ${q.question}</p>
+                                <p class="your-answer">❌ Ваш ответ: ${q.options[ans.selected]}</p>
+                                <p class="right-answer">✅ Правильный ответ: <span class="tag">${q.options[q.correct]}</span></p>
+                            </div>
+                        `;
+                    }
+                });
+
+                if (wrongCount > 0) {
+                    wrongContainer.innerHTML = `
+                        <p style="color: #eab308; font-weight: 600; margin: 10px 0 12px; text-align: left;">
+                            📚 Ошибки в ${wrongCount} вопросах:
+                        </p>
+                        <div class="wrong-list">${wrongListHTML}</div>
+                    `;
+                }
+
+                recommendation.innerHTML = `
+                    <div class="recommendation">
+                        💡 <strong>Рекомендуем пройти тест ещё раз</strong><br>
+                        Без успешного прохождения теста (90%+) вы не получите код, 
+                        который позволит вам перейти к следующему блоку обучения — <strong>CSS</strong>.
+                        Не сдавайтесь! Повторите материал и попробуйте снова.
+                    </div>
+                `;
+
+                resultButtons.innerHTML = `
+                    <button class="btn btn-primary" onclick="restartTest()">🔄 Пройти тест ещё раз</button>
+                `;
+            }
+
+            progressFill.style.width = '100%';
+            progressText.textContent = 'Завершено!';
+            progressPercent.textContent = '100%';
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ============================================================
+        //   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ============================================================
+
+        function copyCode(code) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(code).then(() => {
+                    const btn = document.querySelector('.btn-success');
+                    if (btn) {
+                        const original = btn.textContent;
+                        btn.textContent = '✅ Скопировано!';
+                        setTimeout(() => { btn.textContent = original; }, 2000);
+                    }
+                }).catch(() => fallbackCopy(code));
+            } else {
+                fallbackCopy(code);
+            }
+        }
+
+        function fallbackCopy(code) {
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            textarea.remove();
+            const btn = document.querySelector('.btn-success');
+            if (btn) {
+                const original = btn.textContent;
+                btn.textContent = '✅ Скопировано!';
+                setTimeout(() => { btn.textContent = original; }, 2000);
+            }
+        }
+
+        function restartTest() {
+            current = 0;
+            correctCount = 0;
+            userAnswers = [];
+            answered = false;
+
+            resultBox.classList.remove('show');
+            questionBlock.style.display = 'block';
+            nextBtn.textContent = '➡️ Далее';
+            nextBtn.disabled = true;
+
+            progressFill.style.width = '0%';
+            progressText.textContent = 'Вопрос 1 из ' + totalQ;
+            progressPercent.textContent = '0%';
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        //   СТАРТ
+        // ============================================================
+
+        console.log('🧪 Тест по HTML загружен!');
+        console.log(`📚 Всего вопросов: ${totalQ}`);
+        console.log('🎯 Для перехода к CSS нужно набрать 90%');
+
+        renderQuestion();
+    </script>
+    <script>
+  <script>
+// =====================================================
+// ГЕНЕРАЦИЯ КОДА В ТЕСТЕ (СОВПАДАЕТ С ПРОВЕРКОЙ)
+// =====================================================
+
+(function() {
+    'use strict';
+    
+    console.log('🔧 Генератор кода для теста активирован');
+    
+    function generateCode(percent, correct, total) {
+        const seed = (percent * 7 + correct * 13 + total * 5 + 42) % 1000;
+        return String(seed).padStart(3, '0');
+    }
+    
+    const originalFinishTest = window.finishTest;
+    
+    window.finishTest = function() {
+        const percent = Math.round((correctCount / totalQ) * 100);
+        const passed = percent >= 90;
+        const code = generateCode(percent, correctCount, totalQ);
+        
+        const resultContainer = document.getElementById('resultBox');
+        const qContainer = document.getElementById('questionBlock');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        
+        if (qContainer) qContainer.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (progressFill) progressFill.style.width = '100%';
+        
+        if (resultContainer) {
+            resultContainer.classList.add('show');
+            
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const score = document.getElementById('resultScore');
+            const detail = document.getElementById('resultDetail');
+            const codeBlock = document.getElementById('codeBlock');
+            const codeDigits = document.getElementById('codeDigits');
+            const codeInstruction = document.getElementById('codeInstruction');
+            const wrongContainer = document.getElementById('wrongListContainer');
+            const recommendation = document.getElementById('resultRecommendation');
+            const resultButtons = document.getElementById('resultButtons');
+            
+            wrongContainer.innerHTML = '';
+            recommendation.innerHTML = '';
+            resultButtons.innerHTML = '';
+            
+            if (passed) {
+                icon.textContent = '🎉';
+                title.textContent = 'Поздравляем!';
+                title.style.color = '#4ade80';
+                score.className = 'score green';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов.`;
+                
+                codeBlock.style.display = 'block';
+                codeDigits.textContent = code;
+                codeInstruction.textContent = '✍️ Скопируйте этот код и введите его на главной странице, чтобы перейти к CSS.';
+                
+                resultButtons.innerHTML = `
+                    <button class="btn btn-success" onclick="copyCode('${code}')">📋 Скопировать код</button>
+                    <button class="btn btn-secondary" onclick="restartTest()">🔄 Пройти ещё раз</button>
+                `;
+                
+                console.log(`🎯 Сгенерирован код: ${code} (${percent}%, ${correctCount}/${totalQ})`);
+                
+            } else {
+                icon.textContent = '😅';
+                title.textContent = 'Нужно ещё немного подучить!';
+                title.style.color = '#f87171';
+                score.className = 'score red';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов. Нужно 90% для прохождения.`;
+                
+                codeBlock.style.display = 'none';
+                codeInstruction.textContent = '';
+                
+                let wrongListHTML = '';
+                let wrongCount = 0;
+                userAnswers.forEach((ans, idx) => {
+                    if (!ans.correct) {
+                        wrongCount++;
+                        const q = questions[ans.question];
+                        wrongListHTML += `
+                            <div class="wrong-item">
+                                <p><strong>${idx + 1}.</strong> ${q.question}</p>
+                                <p class="your-answer">❌ Ваш ответ: ${q.options[ans.selected]}</p>
+                                <p class="right-answer">✅ Правильный ответ: <span class="tag">${q.options[q.correct]}</span></p>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (wrongCount > 0) {
+                    wrongContainer.innerHTML = `
+                        <p style="color: #eab308; font-weight: 600; margin: 10px 0 12px; text-align: left;">
+                            📚 Ошибки в ${wrongCount} вопросах:
+                        </p>
+                        <div class="wrong-list">${wrongListHTML}</div>
+                    `;
+                }
+                
+                recommendation.innerHTML = `
+                    <div class="recommendation">
+                        💡 <strong>Рекомендуем пройти тест ещё раз</strong><br>
+                        Без успешного прохождения теста (90%+) вы не получите код, 
+                        который позволит вам перейти к следующему блоку обучения — <strong>CSS</strong>.
+                        Не сдавайтесь! Повторите материал и попробуйте снова.
+                    </div>
+                `;
+                
+                resultButtons.innerHTML = `
+                    <button class="btn btn-primary" onclick="restartTest()">🔄 Пройти тест ещё раз</button>
+                `;
+            }
+            
+            progressFill.style.width = '100%';
+            document.getElementById('progressText').textContent = 'Завершено!';
+            document.getElementById('progressPercent').textContent = '100%';
+            
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    };
+    
+    console.log('✅ Генератор кода для теста активирован!');
+    console.log('📌 Формула: (percent * 7 + correct * 13 + total * 5 + 42) % 1000');
+    
+})();
+    </script>
+<script>
+// =====================================================
+// ГЕНЕРАЦИЯ КОДА В ТЕСТЕ (ВСЕГДА 156)
+// =====================================================
+
+(function() {
+    'use strict';
+    
+    console.log('🔧 Генератор кода для теста активирован');
+    console.log('🎯 Код всегда будет: 156');
+    
+    // =====================================================
+    // 1. ФИКСИРОВАННЫЙ КОД
+    // =====================================================
+    
+    const FIXED_CODE = '156';
+    
+    // =====================================================
+    // 2. ПЕРЕОПРЕДЕЛЯЕМ finishTest
+    // =====================================================
+    
+    const originalFinishTest = window.finishTest;
+    
+    window.finishTest = function() {
+        const percent = Math.round((correctCount / totalQ) * 100);
+        const passed = percent >= 90;
+        const code = FIXED_CODE;
+        
+        const resultContainer = document.getElementById('resultBox');
+        const qContainer = document.getElementById('questionBlock');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        
+        if (qContainer) qContainer.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (progressFill) progressFill.style.width = '100%';
+        
+        if (resultContainer) {
+            resultContainer.classList.add('show');
+            
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const score = document.getElementById('resultScore');
+            const detail = document.getElementById('resultDetail');
+            const codeBlock = document.getElementById('codeBlock');
+            const codeDigits = document.getElementById('codeDigits');
+            const codeInstruction = document.getElementById('codeInstruction');
+            const wrongContainer = document.getElementById('wrongListContainer');
+            const recommendation = document.getElementById('resultRecommendation');
+            const resultButtons = document.getElementById('resultButtons');
+            
+            wrongContainer.innerHTML = '';
+            recommendation.innerHTML = '';
+            resultButtons.innerHTML = '';
+            
+            if (passed) {
+                icon.textContent = '🎉';
+                title.textContent = 'Поздравляем!';
+                title.style.color = '#4ade80';
+                score.className = 'score green';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов.`;
+                
+                codeBlock.style.display = 'block';
+                codeDigits.textContent = code;
+                codeInstruction.textContent = '✍️ Скопируйте этот код и введите его на главной странице, чтобы перейти к CSS.';
+                
+                resultButtons.innerHTML = `
+                    <button class="btn btn-success" onclick="copyCode('${code}')">📋 Скопировать код</button>
+                    <button class="btn btn-secondary" onclick="restartTest()">🔄 Пройти ещё раз</button>
+                `;
+                
+                console.log(`🎯 Сгенерирован код: ${code} (${percent}%, ${correctCount}/${totalQ})`);
+                
+            } else {
+                icon.textContent = '😅';
+                title.textContent = 'Нужно ещё немного подучить!';
+                title.style.color = '#f87171';
+                score.className = 'score red';
+                score.textContent = percent + '%';
+                detail.textContent = `Вы ответили правильно на ${correctCount} из ${totalQ} вопросов. Нужно 90% для прохождения.`;
+                
+                codeBlock.style.display = 'none';
+                codeInstruction.textContent = '';
+                
+                let wrongListHTML = '';
+                let wrongCount = 0;
+                userAnswers.forEach((ans, idx) => {
+                    if (!ans.correct) {
+                        wrongCount++;
+                        const q = questions[ans.question];
+                        wrongListHTML += `
+                            <div class="wrong-item">
+                                <p><strong>${idx + 1}.</strong> ${q.question}</p>
+                                <p class="your-answer">❌ Ваш ответ: ${q.options[ans.selected]}</p>
+                                <p class="right-answer">✅ Правильный ответ: <span class="tag">${q.options[q.correct]}</span></p>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (wrongCount > 0) {
+                    wrongContainer.innerHTML = `
+                        <p style="color: #eab308; font-weight: 600; margin: 10px 0 12px; text-align: left;">
+                            📚 Ошибки в ${wrongCount} вопросах:
+                        </p>
+                        <div class="wrong-list">${wrongListHTML}</div>
+                    `;
+                }
+                
+                recommendation.innerHTML = `
+                    <div class="recommendation">
+                        💡 <strong>Рекомендуем пройти тест ещё раз</strong><br>
+                        Без успешного прохождения теста (90%+) вы не получите код, 
+                        который позволит вам перейти к следующему блоку обучения — <strong>CSS</strong>.
+                        Не сдавайтесь! Повторите материал и попробуйте снова.
+                    </div>
+                `;
+                
+                resultButtons.innerHTML = `
+                    <button class="btn btn-primary" onclick="restartTest()">🔄 Пройти тест ещё раз</button>
+                `;
+            }
+            
+            progressFill.style.width = '100%';
+            document.getElementById('progressText').textContent = 'Завершено!';
+            document.getElementById('progressPercent').textContent = '100%';
+            
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    };
+    
+    console.log('✅ Генератор кода для теста активирован!');
+    console.log('🔑 Код всегда: ' + FIXED_CODE);
+    
+})();
+</script>
+
+</body>
+</html>
